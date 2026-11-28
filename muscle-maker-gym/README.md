@@ -21,6 +21,11 @@ Import the repository on vercel.com and set **Root Directory** to `muscle-maker-
 
 ## Sections
 
-Preloader → pinned hero (headline, phone rising through six app screens, giant chapter word, chapter pill bar) → highlight cards → lime marquee → about → programs accordion → marquee → the floor → lime call-to-action band → join form (WhatsApp) → sideways-sliding columns (programs, numbers, visit, map) → first 12 weeks → FAQ → footer.
+Preloader → pinned hero (headline, a stack of real gym photo cards that deal in one by one, giant chapter word, chapter pill bar) → highlight cards → lime marquee → about → programs accordion → marquee → the floor → lime call-to-action band → join form (WhatsApp) → sideways-sliding columns (programs, numbers, visit, map) → first 12 weeks → FAQ → footer.
 
 Panels from the about section onward are sticky with rounded tops, so each one slides up over the last.
+
+## Hero versions
+
+- `/` uses the photo card stack (`src/components/PhotoStack.tsx`).
+- `/phone` is the backup version with the animated member-app phone (`src/components/Phone.tsx`). To make it the main page, change `hero="stack"` to `hero="phone"` in `src/app/page.tsx`.

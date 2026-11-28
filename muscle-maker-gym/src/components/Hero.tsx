@@ -4,9 +4,15 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, use
 import { Icon } from "./icons";
 import { E, LogoMark, useReduced } from "./parts";
 import { Phone, type Screen } from "./Phone";
+import { PhotoStack, STACK } from "./PhotoStack";
 import { scrollToY } from "./Chrome";
 
-const CH = ["Strength", "Cardio", "Coaching", "Nutrition", "Classes", "Community"];
+/* "stack": real photo cards (default). "phone": the member-app phone, kept as a backup. */
+export type HeroVisual = "stack" | "phone";
+const CHAPTERS: Record<HeroVisual, string[]> = {
+  stack: STACK.map((c) => c.word),
+  phone: ["Strength", "Cardio", "Coaching", "Nutrition", "Classes", "Community"],
+};
 const INTRO = 0.14; // share of the scroll used by the intro (headline out, phone up)
 
 /* Headline with tiles set between the words. */
@@ -68,7 +74,8 @@ function BigWord({ word }: { word: string }) {
    Pinned intro: the headline, then the phone rises to the centre and
    steps through the member app, a giant word behind it.
 ---------------------------------------------------------------- */
-export function Hero() {
+export function Hero({ visual = "stack" }: { visual?: HeroVisual }) {
+  const CH = CHAPTERS[visual];
   const ref = useRef<HTMLElement>(null);
   const reduce = useReduced();
   const [ch, setCh] = useState(-1);
@@ -102,7 +109,7 @@ export function Hero() {
       <section id="top" className="relative bg-[var(--ink)] px-5 pt-36 pb-24">
         <Headline animate={false} className="text-[clamp(38px,7vw,100px)]" />
         <div className="mt-12 flex flex-col items-center gap-6">
-          <Phone screen={screen} className="h-[min(70svh,620px)]" />
+          {visual === "phone" ? <Phone screen={screen} className="h-[min(70svh,620px)]" /> : <PhotoStack active={ch} className="h-[min(62svh,560px,calc((100vw-56px)*4/3))]" />}
           <div className="flex flex-wrap justify-center gap-2">
             {CH.map((c, i) => (
               <button key={c} type="button" onClick={() => setCh(i)} className={`rounded-full px-4 py-2 text-[13px] font-semibold ${ch === i ? "bg-[var(--lime)] text-black" : "bg-[var(--card)]"}`}>{c}</button>
@@ -136,9 +143,9 @@ export function Hero() {
         </div>
 
         {/* the phone */}
-        <motion.div style={{ y: phoneY, rotateX: phoneRot, transformPerspective: 1200 }} className="absolute inset-x-0 top-[calc(50%-min(34svh,310px)+10px)] z-10 flex justify-center">
+        <motion.div style={{ y: phoneY, rotateX: phoneRot, transformPerspective: 1200 }} className={`absolute inset-x-0 z-10 flex justify-center ${visual === "phone" ? "top-[calc(50%-min(34svh,310px)+10px)]" : "top-[calc(50%-min(31svh,280px,calc((100vw-56px)*2/3))+4px)]"}`}>
           <motion.div initial={{ y: 220, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.3, delay: 0.35, ease: E }}>
-            <Phone screen={screen} className="h-[min(68svh,620px)]" />
+            {visual === "phone" ? <Phone screen={screen} className="h-[min(68svh,620px)]" /> : <PhotoStack active={ch} className="h-[min(62svh,560px,calc((100vw-56px)*4/3))]" />}
           </motion.div>
         </motion.div>
 

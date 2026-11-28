@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muscle Maker Gym: demo website
 
-## Getting Started
+A one-page site for Muscle Maker Gym (La-60/1, Progoti Soroni, Middle Badda, Dhaka), built with Next.js 15, Tailwind CSS 4, Motion and Lenis. Frontend only: no backend, no database. Contact actions open WhatsApp, the phone dialer or Google Maps.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy (Vercel)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Import the repository on vercel.com and set **Root Directory** to `muscle-maker-gym`. No environment variables are needed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Edit content
 
-## Learn More
+- Business details, services and gallery: `src/content/gym.ts`
+- Photos and logo: `public/gym/` (cropped from the gym's Google Maps listing)
 
-To learn more about Next.js, take a look at the following resources:
+## Sections
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Preloader → pinned hero (headline, phone rising through six app screens, giant chapter word, chapter pill bar) → highlight cards → lime marquee → about → programs accordion → marquee → the floor → lime call-to-action band → join form (WhatsApp) → sideways-sliding columns (programs, numbers, visit, map) → first 12 weeks → FAQ → footer.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Panels from the about section onward are sticky with rounded tops, so each one slides up over the last.
